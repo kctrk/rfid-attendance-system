@@ -1,21 +1,22 @@
 import sqlite3
-from datetime import datetime
+
+DB_NAME = "attendance.db"
 
 def init_db():
-    conn = sqlite3.connect('attendance.db')
+    conn = sqlite3.connect(DB_NAME)
     c = conn.cursor()
-    
-    # Öğrenciler tablosu
+
+    # Students table
     c.execute('''
         CREATE TABLE IF NOT EXISTS students (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
             rfid_uid TEXT UNIQUE NOT NULL,
-            department TEXT
+            department TEXT NOT NULL
         )
     ''')
-    
-    # Yoklama tablosu
+
+    # Attendance table
     c.execute('''
         CREATE TABLE IF NOT EXISTS attendance (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -23,13 +24,14 @@ def init_db():
             entry_time TEXT,
             exit_time TEXT,
             date TEXT,
+            status TEXT,
             FOREIGN KEY (student_id) REFERENCES students(id)
         )
     ''')
-    
+
     conn.commit()
     conn.close()
-    print("Veritabanı oluşturuldu: attendance.db")
+    print(f"Database initialized: {DB_NAME}")
 
 if __name__ == "__main__":
     init_db()
